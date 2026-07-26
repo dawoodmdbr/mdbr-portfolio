@@ -101,12 +101,11 @@ body {
   align-items: center;
 }
 
-/* projects section needs internal scroll */
+/* projects section is now a single-slide carousel — no internal scroll needed */
 .snap-section.projects-snap {
-  overflow-y: auto;
-  align-items: flex-start;
+  overflow: hidden;
+  align-items: center;
 }
-.snap-section.projects-snap::-webkit-scrollbar { display: none; }
 
 /* ─── Glass ──────────────────────────────────────────────── */
 .glass {

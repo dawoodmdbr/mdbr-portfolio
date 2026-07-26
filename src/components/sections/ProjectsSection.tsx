@@ -1,6 +1,5 @@
 import { useRef, useState, useLayoutEffect } from 'react'
 import { motion } from 'framer-motion'
-import type { PanInfo } from 'framer-motion'
 import { stagger, fadeUp, viewport } from '../../animations/variants'
 import { projects } from '../../data/projects'
 import ProjectCard from '../ui/ProjectCard'
@@ -28,19 +27,8 @@ export default function ProjectsSection() {
     return () => window.removeEventListener('resize', measure)
   }, [])
 
-  const isMobile = cardsPerSlide === 1
-
-  const handleDragEnd = (_: MouseEvent | TouchEvent | PointerEvent, info: PanInfo) => {
-    const threshold = trackWidth * 0.2
-    if (info.offset.x < -threshold || info.velocity.x < -500) {
-      next()
-    } else if (info.offset.x > threshold || info.velocity.x > 500) {
-      prev()
-    }
-  }
-
   return (
-    <section id="projects" className="snap-section projects-snap py-24">
+    <section id="projects" className="snap-section projects-snap">
       <div className="w-full max-w-7xl mx-auto px-6 sm:px-8 lg:px-16">
 
         {/* Header */}
@@ -59,21 +47,21 @@ export default function ProjectsSection() {
             style={{ color: 'var(--muted)' }}
           >
             <span className="hidden lg:inline">Hover the image to preview links.</span>
-            <span className="lg:hidden">Swipe to browse, tap the image for links.</span>
+            <span className="lg:hidden">Use the arrows to browse, tap the image for links.</span>
           </motion.p>
         </motion.div>
 
         {/* Carousel */}
-        <div className="relative flex items-center gap-3">
-          {/* Prev arrow — desktop */}
+        <div className="relative flex items-center gap-2 sm:gap-3">
+          {/* Prev arrow */}
           <button
             onClick={prev}
             aria-label="Previous projects"
-            className="hidden lg:flex flex-shrink-0 w-10 h-10 rounded-full items-center justify-center
+            className="flex flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full items-center justify-center
                        transition-colors duration-200 hover:bg-white/5"
             style={{ border: '1px solid var(--border)', color: 'var(--white)' }}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="15 18 9 12 15 6" />
             </svg>
           </button>
@@ -81,11 +69,6 @@ export default function ProjectsSection() {
           <div className="overflow-hidden flex-1" ref={trackRef}>
             <motion.div
               className="flex"
-              drag={isMobile ? 'x' : false}
-              dragElastic={0.15}
-              dragMomentum={false}
-              dragConstraints={{ left: -trackWidth * 1.15, right: trackWidth * 1.15 }}
-              onDragEnd={handleDragEnd}
               animate={{ x: -slide * trackWidth }}
               transition={{ type: 'spring', stiffness: 300, damping: 32 }}
             >
@@ -95,69 +78,43 @@ export default function ProjectsSection() {
                   className="flex-shrink-0 grid grid-cols-1 lg:grid-cols-2 gap-4"
                   style={{ width: trackWidth || '100%' }}
                 >
-                  {group.map((project, pi) => (
-                    <ProjectCard key={project.id} project={project} index={si * cardsPerSlide + pi} />
+                  {group.map(project => (
+                    <ProjectCard key={project.id} project={project} />
                   ))}
                 </div>
               ))}
             </motion.div>
           </div>
 
-          {/* Next arrow — desktop */}
+          {/* Next arrow */}
           <button
             onClick={next}
             aria-label="Next projects"
-            className="hidden lg:flex flex-shrink-0 w-10 h-10 rounded-full items-center justify-center
+            className="flex flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-full items-center justify-center
                        transition-colors duration-200 hover:bg-white/5"
             style={{ border: '1px solid var(--border)', color: 'var(--white)' }}
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <polyline points="9 18 15 12 9 6" />
             </svg>
           </button>
         </div>
 
-        {/* Mobile prev/next + dot indicators */}
-        <div className="flex items-center justify-center gap-4 mt-6">
-          <button
-            onClick={prev}
-            aria-label="Previous projects"
-            className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center
-                       transition-colors duration-200 hover:bg-white/5"
-            style={{ border: '1px solid var(--border)', color: 'var(--white)' }}
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="15 18 9 12 15 6" />
-            </svg>
-          </button>
-
-          <div className="flex items-center gap-1.5">
-            {Array.from({ length: slideCount }).map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goTo(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                className="rounded-full transition-all duration-300"
-                style={{
-                  width: slide === i ? '18px' : '6px',
-                  height: '6px',
-                  background: slide === i ? 'var(--white)' : 'var(--subtle)',
-                }}
-              />
-            ))}
-          </div>
-
-          <button
-            onClick={next}
-            aria-label="Next projects"
-            className="lg:hidden w-9 h-9 rounded-full flex items-center justify-center
-                       transition-colors duration-200 hover:bg-white/5"
-            style={{ border: '1px solid var(--border)', color: 'var(--white)' }}
-          >
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="9 18 15 12 9 6" />
-            </svg>
-          </button>
+        {/* Dot indicators */}
+        <div className="flex items-center justify-center gap-1.5 mt-6">
+          {Array.from({ length: slideCount }).map((_, i) => (
+            <button
+              key={i}
+              onClick={() => goTo(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className="rounded-full transition-all duration-300"
+              style={{
+                width: slide === i ? '18px' : '6px',
+                height: '6px',
+                background: slide === i ? 'var(--white)' : 'var(--subtle)',
+              }}
+            />
+          ))}
         </div>
 
       </div>

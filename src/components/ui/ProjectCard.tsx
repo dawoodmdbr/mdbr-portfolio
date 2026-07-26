@@ -3,9 +3,9 @@ import { motion, AnimatePresence } from 'framer-motion'
 import type { Project } from '../../types'
 import ImageLightbox from './ImageLightbox'
 
-interface Props { project: Project; index: number }
+interface Props { project: Project }
 
-export default function ProjectCard({ project, index }: Props) {
+export default function ProjectCard({ project }: Props) {
   const [imgHov, setImgHov] = useState(false)
   const [imgErr, setImgErr] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -20,13 +20,7 @@ export default function ProjectCard({ project, index }: Props) {
   }
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ delay: index * 0.06, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-      className="card flex flex-col overflow-hidden group hover:border-white/10 transition-colors duration-300"
-    >
+    <div className="card flex flex-col overflow-hidden group hover:border-white/10 transition-colors duration-300">
       {/* ── Image ─────────────────────────────────────────── */}
       <div
         className="relative overflow-hidden flex-shrink-0 aspect-video"
@@ -189,6 +183,6 @@ export default function ProjectCard({ project, index }: Props) {
           onIndexChange={setLightboxIndex}
         />
       )}
-    </motion.div>
+    </div>
   )
 }
