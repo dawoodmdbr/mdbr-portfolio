@@ -127,7 +127,6 @@ export default function ProjectCard({ project, index }: Props) {
         </AnimatePresence>
       </div>
 
-      {/* ── Text — fades out when image expands ───────────── */}
       <motion.div
         animate={{ opacity: imgHov ? 1 : 1 }}
         transition={{ duration: 0.2 }}
@@ -148,7 +147,6 @@ export default function ProjectCard({ project, index }: Props) {
             {project.problem}
           </span>
         </div>
-        <div className="rule" />
         <div className="flex flex-wrap gap-1">
           {project.tech.map(t => (
             <span
