@@ -1,29 +1,26 @@
 import { motion } from 'framer-motion'
 import { stagger, fadeUp, viewport } from '../../animations/variants'
 
-const KEYWORDS = ['FAST-NUCES', 'Teaching Assistant', 'Enigmatix Global', 'React', 'TypeScript']
+const KEYWORDS = ['FAST-NUCES', 'Teaching Assistant', 'Enigmatix Global', 'React', 'TypeScript', 'Supabase']
 
-const PARAS = [
-  `I'm a Software Engineering student at FAST-NUCES, Faisalabad, focused on building modern, scalable web applications and understanding the engineering behind them.`,
-  `What started as curiosity about how websites worked turned into a passion for building products that are functional, scalable, and thoughtfully designed. I work mainly with React, TypeScript, and modern frontend technologies, while also exploring full-stack development with Node.js, Express, and Flask.`,
-  `Along the way, I’ve gained experience through a Web Development Internship at Enigmatix Global and my role as a Teaching Assistant at FAST-NUCES. Working closely with students helped me notice recurring problems in academic workflows, which led me to build two tools focused on improving those processes through practical software solutions.`,
-  `I enjoy turning ideas and problems into clean, user-focused applications. From designing responsive interfaces to building complete systems, I focus on the details that transform "it works" into "it works well."`,
-]
+const PARA = `I'm a Software Engineering student at FAST-NUCES, Faisalabad, building modern, scalable web apps with React, TypeScript, and Supabase, and exploring full-stack work with Node.js, Express, and Flask. Alongside that I've picked up real-world experience as a Teaching Assistant at FAST-NUCES and through a Web Development Internship at Enigmatix Global, both of which sharpened how I turn everyday problems into clean, working software. What drives me is the gap between "it works" and "it works well" — and closing it.`
 
 function highlight(text: string) {
   const parts = text.split(new RegExp(`(${KEYWORDS.join('|')})`, 'g'))
   return parts.map((p, i) =>
     KEYWORDS.includes(p)
-      ? <strong key={i} style={{ color: 'var(--white)', fontWeight: 500 }}>{p}</strong>
+      ? <strong key={i} style={{ color: 'var(--white)', fontWeight: 600 }}>{p}</strong>
       : p
   )
 }
 
 const STATS = [
-  { v: '2+', l: 'Years building'  },
-  { v: '5',  l: 'Projects shipped' },
-  { v: '2',  l: 'TA semesters'    },
-  { v: '1',  l: 'Internship'      },
+  { v: '2+', l: 'Years building'      },
+  { v: '9',  l: 'Projects shipped'    },
+  { v: '2',  l: 'TA semesters'        },
+  { v: '1',  l: 'Internship'          },
+  { v: '8+', l: 'Tech stack'          },
+  { v: '6+', l: 'Live deployments'    },
 ]
 
 const NOW = [
@@ -36,8 +33,8 @@ const NOW = [
 export default function AboutSection() {
   return (
     <section id="about" className="snap-section">
-      <div className="w-full max-w-7xl mx-auto px-8 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+      <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-20 items-start">
 
           {/* LEFT */}
           <motion.div
@@ -51,18 +48,13 @@ export default function AboutSection() {
             <motion.h2 variants={fadeUp} className="heading">
               Student by day,<br />builder by night.
             </motion.h2>
-            <div className="flex flex-col gap-3.5">
-              {PARAS.map((p, i) => (
-                <motion.p
-                  key={i}
-                  variants={fadeUp}
-                  className="text-base leading-[1.85]"
-                  style={{ color: 'var(--muted)' }}
-                >
-                  {highlight(p)}
-                </motion.p>
-              ))}
-            </div>
+            <motion.p
+              variants={fadeUp}
+              className="text-base leading-[1.85]"
+              style={{ color: 'var(--white)' }}
+            >
+              {highlight(PARA)}
+            </motion.p>
           </motion.div>
 
           {/* RIGHT */}
@@ -73,12 +65,12 @@ export default function AboutSection() {
               initial="hidden"
               whileInView="visible"
               viewport={viewport}
-              className="grid grid-cols-2 gap-3"
+              className="grid grid-cols-3 gap-2 sm:gap-3"
             >
               {STATS.map(s => (
-                <motion.div key={s.l} variants={fadeUp} className="card p-5">
-                  <p className="text-[1.8rem] font-bold tracking-tight" style={{ color: 'var(--white)' }}>{s.v}</p>
-                  <p className="font-mono text-xs tracking-widest uppercase mt-1" style={{ color: 'var(--muted)' }}>{s.l}</p>
+                <motion.div key={s.l} variants={fadeUp} className="card p-3 sm:p-5">
+                  <p className="text-xl sm:text-[1.8rem] font-bold tracking-tight" style={{ color: 'var(--white)' }}>{s.v}</p>
+                  <p className="font-mono text-[0.6rem] sm:text-xs tracking-widest uppercase mt-1" style={{ color: 'var(--muted)' }}>{s.l}</p>
                 </motion.div>
               ))}
             </motion.div>

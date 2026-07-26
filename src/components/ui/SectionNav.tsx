@@ -28,7 +28,7 @@ export default function SectionNav({ active, onNav }: Props) {
   const desktopLabelId = hoveredId ?? active
 
   return (
-    <nav className="fixed right-5 top-1/2 -translate-y-1/2 z-50">
+    <nav className="fixed right-5 top-1/2 -translate-y-1/2 z-50 hidden lg:block">
       <motion.div
         initial={{ opacity: 0, x: 12 }}
         animate={{ opacity: 1, x: 0 }}

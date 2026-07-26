@@ -114,8 +114,8 @@ export default function ContactSection() {
     <section id="contact" className="snap-section hero-bg-noise">
       <EasterEgg />
 
-      <div className="w-full max-w-7xl mx-auto px-8 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+      <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 sm:gap-14 lg:gap-20 items-center">
 
           {/* LEFT */}
           <motion.div

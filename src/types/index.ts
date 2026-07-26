@@ -12,7 +12,9 @@ export interface Project {
   problem: string
   solution: string
   tech: string[]
-  image: string
+  images: string[]
+  techLine: string
+  descLine: string
   github: string
   live: string
   tag: string

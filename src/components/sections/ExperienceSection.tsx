@@ -1,43 +1,11 @@
 import { motion } from 'framer-motion'
 import { stagger, fadeUp, viewport } from '../../animations/variants'
-
-const EXPERIENCES = [
-  {
-    role: 'Teaching Assistant — OOP',
-    company: 'FAST-NUCES · Faisalabad',
-    period: 'Spring 2026',
-    sub: 'Object Oriented Programming · Dr. Tahir Farooq',
-    lines: [
-      'Designed and graded OOP assignments and quizzes for 60+ students across C++ class hierarchies, polymorphism, and design principles.',
-      'Ran dedicated office hours turning compiler errors into plain English — making the semester survivable for a lot of people.',
-    ],
-  },
-  {
-    role: 'Teaching Assistant — Programming Fundamentals',
-    company: 'FAST-NUCES · Faisalabad',
-    period: 'Fall 2025',
-    sub: 'Programming Fundamentals · Dr. Tahir Farooq',
-    lines: [
-      'Evaluated C++ assignments and quizzes for first-year students — first TA role before finishing freshman year myself.',
-      'Marked quizzes, assignments, and helped students debug their very first programs.',
-    ],
-  },
-  {
-    role: 'Web Development Intern',
-    company: 'Enigmatix Global',
-    period: 'Jun 2024 – Aug 2024',
-    sub: null,
-    lines: [
-      'Contributed to production web interfaces with React — first real exposure to codebase conventions, code review, and shipping under deadline.',
-      'Turned a three-month internship into a crash course in how real software teams actually work.',
-    ],
-  },
-]
+import { EXPERIENCES } from '../../data/experience'
 
 export default function ExperienceSection() {
   return (
     <section id="experience" className="snap-section">
-      <div className="w-full max-w-7xl mx-auto px-8 lg:px-16">
+      <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -72,7 +40,7 @@ export default function ExperienceSection() {
                   style={{ background: 'var(--subtle)', border: '1px solid var(--border)' }}
                 />
 
-                <div className="card p-5 flex flex-col gap-4 group-hover:border-white/10 transition-colors duration-300 relative">
+                <div className="card p-4 sm:p-5 flex flex-col gap-4 group-hover:border-white/10 transition-colors duration-300 relative">
                   {/* index */}
                   <span className="absolute top-5 right-5 font-mono text-[0.62rem]"
                         style={{ color: 'rgba(255,255,255,0.05)' }}>
@@ -94,33 +62,91 @@ export default function ExperienceSection() {
                         </span>
                       )}
                     </div>
-                    <span
-                      className="font-mono text-[0.6rem] tracking-widest uppercase px-2.5 py-1
-                                 rounded-full whitespace-nowrap self-start"
-                      style={{
-                        background: 'rgba(255,255,255,0.04)',
-                        border: '1px solid var(--border)',
-                        color: 'var(--muted)',
-                      }}
-                    >
-                      {exp.period}
-                    </span>
+                    {exp.period && (
+                      <span
+                        className="font-mono text-[0.6rem] tracking-widest uppercase px-2.5 py-1
+                                   rounded-full whitespace-nowrap self-start"
+                        style={{
+                          background: 'rgba(255,255,255,0.04)',
+                          border: '1px solid var(--border)',
+                          color: 'var(--muted)',
+                        }}
+                      >
+                        {exp.period}
+                      </span>
+                    )}
                   </div>
 
                   <div className="rule" />
 
-                  {/* two lines */}
-                  <div className="flex flex-col gap-2">
-                    {exp.lines.map((line, j) => (
-                      <div key={j} className="flex items-start gap-3">
-                        <span className="w-1 h-1 rounded-full mt-[0.45rem] flex-shrink-0"
-                              style={{ background: 'var(--subtle)' }} />
-                        <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-                          {line}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+                  {/* Single-period entries: existing two-line layout, unchanged */}
+                  {!exp.subEntries && exp.lines && (
+                    <div className="flex flex-col gap-2">
+                      {exp.lines.map((line, j) => (
+                        <div key={j} className="flex items-start gap-3">
+                          <span className="w-1 h-1 rounded-full mt-[0.45rem] flex-shrink-0"
+                                style={{ background: 'var(--subtle)' }} />
+                          <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                            {line}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Multi-period entries: nested sub-timeline */}
+                  {exp.subEntries && (
+                    <div className="relative flex flex-col gap-5 pl-4 sm:pl-5">
+                      {/* nested vertical line */}
+                      <div
+                        className="absolute left-0 top-1.5 bottom-1.5 w-px"
+                        style={{ background: 'var(--border)' }}
+                      />
+
+                      {exp.subEntries.map((sub, k) => (
+                        <div key={sub.period} className="relative flex flex-col gap-2">
+                          {/* nested dot */}
+                          <div
+                            className="absolute -left-5 top-1 w-1.5 h-1.5 rounded-full -translate-x-[2.5px]"
+                            style={{ background: 'var(--subtle)', border: '1px solid var(--border)' }}
+                          />
+
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
+                            <span className="font-mono text-[0.62rem]" style={{ color: 'var(--subtle)' }}>
+                              {sub.sub}
+                            </span>
+                            <span
+                              className="font-mono text-[0.58rem] tracking-widest uppercase px-2 py-0.5
+                                         rounded-full whitespace-nowrap self-start"
+                              style={{
+                                background: 'rgba(255,255,255,0.04)',
+                                border: '1px solid var(--border)',
+                                color: 'var(--muted)',
+                              }}
+                            >
+                              {sub.period}
+                            </span>
+                          </div>
+
+                          <div className="flex flex-col gap-2">
+                            {sub.lines.map((line, j) => (
+                              <div key={j} className="flex items-start gap-3">
+                                <span className="w-1 h-1 rounded-full mt-[0.45rem] flex-shrink-0"
+                                      style={{ background: 'var(--subtle)' }} />
+                                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                                  {line}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+
+                          {k < exp.subEntries!.length - 1 && (
+                            <div className="rule mt-1" style={{ opacity: 0.5 }} />
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </motion.div>
             ))}

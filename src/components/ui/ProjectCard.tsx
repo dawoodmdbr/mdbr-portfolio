@@ -1,12 +1,23 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import type { Project } from '../../types'
+import ImageLightbox from './ImageLightbox'
 
 interface Props { project: Project; index: number }
 
 export default function ProjectCard({ project, index }: Props) {
   const [imgHov, setImgHov] = useState(false)
   const [imgErr, setImgErr] = useState(false)
+  const [lightboxOpen, setLightboxOpen] = useState(false)
+  const [lightboxIndex, setLightboxIndex] = useState(0)
+
+  const hasGallery = project.images.length > 1
+
+  const openLightbox = () => {
+    if (!hasGallery) return
+    setLightboxIndex(0)
+    setLightboxOpen(true)
+  }
 
   return (
     <motion.div
@@ -18,11 +29,7 @@ export default function ProjectCard({ project, index }: Props) {
     >
       {/* ── Image ─────────────────────────────────────────── */}
       <div
-        className="relative overflow-hidden flex-shrink-0"
-        style={{
-          height: imgHov ? '220px' : '160px',
-          transition: 'height 0.4s cubic-bezier(0.16,1,0.3,1)',
-        }}
+        className="relative overflow-hidden flex-shrink-0 aspect-video"
         onMouseEnter={() => setImgHov(true)}
         onMouseLeave={() => setImgHov(false)}
       >
@@ -37,13 +44,13 @@ export default function ProjectCard({ project, index }: Props) {
           </div>
         ) : (
           <img
-            src={project.image}
+            src={project.images[0]}
             alt={project.title}
             onError={() => setImgErr(true)}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover transition-transform duration-500"
             style={{
-              transform: imgHov ? 'scale(1.06)' : 'scale(1)',
-              transition: 'transform 0.5s cubic-bezier(0.16,1,0.3,1)',
+              transform: imgHov ? 'scale(1.05)' : 'scale(1)',
+              transitionTimingFunction: 'cubic-bezier(0.16,1,0.3,1)',
             }}
           />
         )}
@@ -72,6 +79,34 @@ export default function ProjectCard({ project, index }: Props) {
               {project.tag}
             </span>
           </div>
+        )}
+
+        {/* gallery / expand icon */}
+        {hasGallery && (
+          <AnimatePresence>
+            {imgHov && (
+              <motion.button
+                initial={{ opacity: 0, scale: 0.85 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.85 }}
+                transition={{ duration: 0.15 }}
+                onClick={e => { e.stopPropagation(); openLightbox() }}
+                aria-label="View gallery"
+                className="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-lg flex items-center justify-center
+                           transition-transform duration-150 hover:scale-110"
+                style={{
+                  background: 'rgba(8,8,8,0.85)',
+                  border: '1px solid var(--border)',
+                  color: '#e8e8e8',
+                  backdropFilter: 'blur(6px)',
+                }}
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+                </svg>
+              </motion.button>
+            )}
+          </AnimatePresence>
         )}
 
         {/* hover action buttons */}
@@ -127,42 +162,33 @@ export default function ProjectCard({ project, index }: Props) {
         </AnimatePresence>
       </div>
 
-      <motion.div
-        animate={{ opacity: imgHov ? 1 : 1 }}
-        transition={{ duration: 0.2 }}
-        className="flex flex-col gap-3 p-4"
-        style={{ pointerEvents: imgHov ? 'none' : 'auto' }}
-      >
+      <div className="flex flex-col gap-2.5 p-4">
         <h3 className="text-base font-semibold tracking-tight" style={{ color: 'var(--white)' }}>
           {project.title}
         </h3>
-        <p className="text-sm leading-relaxed line-clamp-2" style={{ color: 'var(--muted)' }}>
-          {project.overview}
+        <p
+          className="font-mono text-[0.68rem] leading-relaxed tracking-tight"
+          style={{ color: 'rgba(255,255,255,0.55)' }}
+        >
+          {project.techLine}
         </p>
-        <div className="flex items-start gap-2">
-          <span className="font-mono text-[0.57rem] uppercase tracking-widest flex-shrink-0 mt-0.5"
-                style={{ color: 'var(--subtle)' }}>prob</span>
-          <span className="text-[0.75rem] leading-relaxed line-clamp-2"
-                style={{ color: 'rgba(107,107,107,0.75)' }}>
-            {project.problem}
-          </span>
-        </div>
-        <div className="flex flex-wrap gap-1">
-          {project.tech.map(t => (
-            <span
-              key={t}
-              className="font-mono text-[0.57rem] px-1.5 py-0.5 rounded"
-              style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid var(--border)',
-                color: 'var(--muted)',
-              }}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      </motion.div>
+        <p
+          className="text-sm leading-relaxed"
+          style={{ color: 'rgba(255,255,255,0.82)' }}
+        >
+          {project.descLine}
+        </p>
+      </div>
+
+      {lightboxOpen && (
+        <ImageLightbox
+          images={project.images}
+          index={lightboxIndex}
+          alt={project.title}
+          onClose={() => setLightboxOpen(false)}
+          onIndexChange={setLightboxIndex}
+        />
+      )}
     </motion.div>
   )
 }
