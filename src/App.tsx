@@ -3,11 +3,13 @@ import { useMobile }    from './hooks/useMobile'
 import Cursor           from './components/ui/Cursor'
 import HomePage         from './pages/HomePage'
 import PhotosGallery    from './pages/PhotosGallery'
+import { Analytics } from "@vercel/analytics/react";
 
 export default function App() {
   const mobile = useMobile()
 
   return (
+    <>
     <BrowserRouter>
       {!mobile && <Cursor />}
       <Routes>
@@ -15,5 +17,7 @@ export default function App() {
         <Route path="/photos-gallery" element={<PhotosGallery />} />
       </Routes>
     </BrowserRouter>
+    <Analytics />
+    </>
   )
 }
