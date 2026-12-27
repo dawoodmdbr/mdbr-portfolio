@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion'
 import { stagger, fadeUp, viewport } from '../../animations/variants'
 
-const KEYWORDS = ['FAST-NUCES', 'Teaching Assistant', 'Enigmatix Global', 'React', 'TypeScript', 'Supabase']
+const KEYWORDS = ['FAST-NUCES', 'Research Assistant', 'Teaching Assistant', 'Atlaze LLC', 'Enigmatix Global', 'Odoo', 'React', 'TypeScript', 'Supabase']
 
-const PARA = `I'm a Software Engineering student at FAST-NUCES, Faisalabad, building modern, scalable web apps with React, TypeScript, and Supabase, and exploring full-stack work with Node.js, Express, and Flask. Alongside that I've picked up real-world experience as a Teaching Assistant at FAST-NUCES and through a Web Development Internship at Enigmatix Global, both of which sharpened how I turn everyday problems into clean, working software. What drives me is the gap between "it works" and "it works well" — and closing it.`
+const PARA = `I'm a Software Engineering student at FAST-NUCES, Faisalabad, building modern, scalable web apps with React, TypeScript, and Supabase, and custom Odoo modules for ERP and e-commerce systems. I work as a Research Assistant on software accessibility, with a co-authored paper accepted at an ICSE 2027 workshop. I've also interned at Atlaze LLC and Enigmatix Global and spent three semesters as a Teaching Assistant, all of which sharpened how I turn everyday problems into clean, working software. What drives me is the gap between "it works" and "it works well" — and closing it.`
 
 function highlight(text: string) {
   const parts = text.split(new RegExp(`(${KEYWORDS.join('|')})`, 'g'))
@@ -16,18 +16,18 @@ function highlight(text: string) {
 
 const STATS = [
   { v: '2+', l: 'Years building'      },
-  { v: '9',  l: 'Projects shipped'    },
-  { v: '2',  l: 'TA semesters'        },
-  { v: '1',  l: 'Internship'          },
-  { v: '8+', l: 'Tech stack'          },
+  { v: '10+', l: 'Projects built'     },
+  { v: '3',  l: 'TA semesters'        },
+  { v: '2',  l: 'Internships'         },
+  { v: '1',  l: 'Paper accepted'      },
   { v: '6+', l: 'Live deployments'    },
 ]
 
 const NOW = [
   { icon: '📍', text: 'Chiniot-Faisalabad, Pakistan' },
   { icon: '🎓', text: 'BS Software Engineering — FAST-NUCES · 3rd Year'    },
-  { icon: '🔍', text: 'Open to internship opportunities' },
-  { icon: '📸', text: 'Photography Head · FAST Photography Society'  },
+  { icon: '🔍', text: 'Open to part-time remote work and freelance projects' },
+  { icon: '📸', text: 'President · FAST Photography Society'  },
 ]
 
 export default function AboutSection() {

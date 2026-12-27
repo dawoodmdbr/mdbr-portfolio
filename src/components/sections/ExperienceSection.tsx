@@ -1,10 +1,10 @@
 import { motion } from 'framer-motion'
 import { stagger, fadeUp, viewport } from '../../animations/variants'
-import { EXPERIENCES } from '../../data/experience'
+import { EXPERIENCES, PUBLICATION } from '../../data/experience'
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="snap-section">
+    <section id="experience" className="snap-section experience-snap">
       <div className="w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-16">
         <motion.div
           variants={stagger}
@@ -18,6 +18,17 @@ export default function ExperienceSection() {
             <motion.span variants={fadeUp} className="eyebrow">Experience</motion.span>
             <motion.h2 variants={fadeUp} className="heading">Where I've shown up.</motion.h2>
           </div>
+
+          {/* Publication */}
+          <motion.div variants={fadeUp} className="card p-4 sm:p-5 flex flex-col gap-2">
+            <span className="eyebrow">Publication</span>
+            <h3 className="text-base font-semibold tracking-tight" style={{ color: 'var(--white)' }}>
+              {PUBLICATION.title}
+            </h3>
+            <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+              {PUBLICATION.role} · {PUBLICATION.venue}
+            </p>
+          </motion.div>
 
           {/* Timeline */}
           <div className="relative flex flex-col gap-4">
@@ -57,7 +68,7 @@ export default function ExperienceSection() {
                         {exp.company}
                       </span>
                       {exp.sub && (
-                        <span className="font-mono text-[0.6rem]" style={{ color: 'var(--subtle)' }}>
+                        <span className="font-mono text-[0.6rem]" style={{ color: 'var(--muted)' }}>
                           {exp.sub}
                         </span>
                       )}
@@ -112,7 +123,7 @@ export default function ExperienceSection() {
                           />
 
                           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
-                            <span className="font-mono text-[0.62rem]" style={{ color: 'var(--subtle)' }}>
+                            <span className="font-mono text-[0.62rem]" style={{ color: 'var(--muted)' }}>
                               {sub.sub}
                             </span>
                             <span

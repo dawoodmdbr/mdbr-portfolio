@@ -19,7 +19,10 @@ export default function TopNav({ onNav }: Props) {
       transition={{ delay: 0.3, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className="fixed top-0 left-0 right-0 z-50"
     >
-      <div className="flex items-center justify-between px-6 sm:px-8 py-5">
+      <div
+        className="flex items-center justify-between px-6 sm:px-8 py-5"
+        style={{ background: 'linear-gradient(to bottom, var(--bg) 65%, transparent)' }}
+      >
         {/* MDBR Logo */}
         <button
           onClick={() => handleNav('hero')}

@@ -107,6 +107,16 @@ body {
   align-items: center;
 }
 
+/* experience is taller than one screen — let it grow and scroll instead of clipping */
+@media (min-width: 769px) {
+  .snap-section.experience-snap {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+    padding: 6rem 0;
+  }
+}
+
 /* ─── Glass ──────────────────────────────────────────────── */
 .glass {
   background: rgba(14,14,14,0.75);

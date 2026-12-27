@@ -135,7 +135,7 @@ export default function ContactSection() {
               className="text-base leading-[1.85] max-w-md"
               style={{ color: 'var(--muted)' }}
             >
-              Open to internships, freelance projects, and interesting conversations.
+              Open to part-time remote work, freelance projects, and interesting conversations.
               I reply fast — usually the same day.
             </motion.p>
 

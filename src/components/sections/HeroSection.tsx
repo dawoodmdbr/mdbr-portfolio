@@ -5,7 +5,7 @@ import quotesRaw from '../../data/quotes.json'
 import type { Quote } from '../../types'
 
 /* ─── Roles ─────────────────────────────────────────────── */
-const ROLES = ['Frontend Developer', 'Software Engineer', 'Photographer', 'MERN Stack Dev']
+const ROLES = ['Frontend Developer', 'Software Engineer', 'Photographer', 'Full-Stack Developer']
 
 /* ─── Tagline — pick one, comment out the rest ──────────── */
 const TAGLINE =

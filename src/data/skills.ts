@@ -25,6 +25,10 @@ export const skills: SkillItem[] = [
   { name: 'Node.js',       category: 'Backend',    slug: 'nodedotjs',    iconColor: '5FA04E', description: 'Backend JavaScript runtime' },
   { name: 'Express.js',    category: 'Backend',    slug: 'express',      iconColor: 'ffffff', description: 'Minimal Node.js web framework' },
   { name: 'Flask',         category: 'Backend',    slug: 'flask',        iconColor: 'ffffff', description: 'Lightweight Python web server' },
+  { name: 'FastAPI',       category: 'Backend',    slug: 'fastapi',      iconColor: '009688', description: 'Modern Python API framework' },
+  { name: 'Supabase',      category: 'Backend',    slug: 'supabase',     iconColor: '3FCF8E', description: 'Postgres, auth and storage' },
+  { name: 'Odoo',          category: 'Backend',    slug: 'odoo',         iconColor: '714B67', description: 'Custom ERP modules' },
+  { name: 'WooCommerce',   category: 'Backend',    slug: 'woocommerce',  iconColor: '96588A', description: 'WordPress e-commerce platform' },
   { name: 'REST APIs',     category: 'Backend',    slug: null,           iconColor: null,     description: 'HTTP-based data exchange' },
   { name: 'Firebase',      category: 'Backend',    slug: 'firebase',     iconColor: 'FFCA28', description: 'Auth and real-time backend' },
   { name: 'Cloudinary',    category: 'Backend',    slug: 'cloudinary',   iconColor: '3448C5', description: 'Cloud media storage and CDN' },
@@ -33,6 +37,7 @@ export const skills: SkillItem[] = [
 
   // ── Languages ─────────────────────────────────────────────
   { name: 'Python',        category: 'Languages',  slug: 'python',       iconColor: '3776AB', description: 'Scripting and backend logic' },
+  { name: 'Java',          category: 'Languages',  slug: 'openjdk',      iconColor: 'ffffff', description: 'Object-oriented applications' },
   { name: 'C',             category: 'Languages',  slug: null,           iconColor: null,     description: 'Systems-level programming' },
   { name: 'C++',           category: 'Languages',  slug: 'cplusplus',    iconColor: '00599C', description: 'Object-oriented systems' },
 
